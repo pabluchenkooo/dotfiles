@@ -34,7 +34,7 @@ After install:
 | `lazygit/`, `k9s/` | `~/.config/…` |
 | `navi/cheats/` | navi cheats dir (`Ctrl-G` in zsh) |
 | `claude/` | `~/.claude` (statusline, skills; settings seeded once) |
-| `pi/` | `~/.pi/agent` (AGENTS.md, agents, extensions, mcp; settings seeded once; models.json reads `$LYCEUM_API_KEY` from `~/.secrets.zsh`) |
+| `pi/` | starter only: copied into `~/.pi/agent` on first install, then the machine owns it (not linked, not synced back; `models.json` reads `$LYCEUM_API_KEY` from `~/.secrets.zsh`) |
 
 Claude skills: `code-constitution`, `elixir-antipatterns`, `review-branch`, `review-colleague-pr`, `address-pr-review`, `load-vault`. The review skills write to your notes vault when `NOTES_VAULT` is set (put it in `~/.zshrc.local`), otherwise to `.reviews/<branch>/` in the repo.
 | `codex/` | `~/.codex` (AGENTS.md linked, config seeded once) |

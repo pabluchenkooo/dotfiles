@@ -23,11 +23,11 @@ link() {
   ln -s "$src" "$dst"; log "linked $dst"
 }
 
-# seed <repo path> <target>: copy only if missing (for files apps rewrite themselves)
+# seed <repo path> <target>: copy only if missing (for files apps rewrite themselves, or dirs the app should own)
 seed() {
   local src="$DOTFILES/$1" dst="$2"
   mkdir -p "$(dirname "$dst")"
-  [[ -e "$dst" ]] || { cp "$src" "$dst"; log "seeded $dst"; }
+  [[ -e "$dst" ]] || { cp -R "$src" "$dst"; log "seeded $dst"; }
 }
 
 has() { command -v "$1" &>/dev/null; }
@@ -285,15 +285,15 @@ install_pi() {
   if [[ "$OS" == "Darwin" ]]; then ensure_brew; brew install pi-coding-agent
   else pkg curl curl; curl -fsSL https://pi.dev/install.sh | sh; fi
 }
-# pi rewrites settings.json itself (lastChangelogVersion, thinking levels), so seed it.
+# pi owns its config once installed: copy the starter files in, never link them.
 # models.json reads the key from $LYCEUM_API_KEY — set it in ~/.secrets.zsh.
 links_pi() {
   local cfg="$HOME/.pi/agent"
-  link pi/AGENTS.md  "$cfg/AGENTS.md"
-  link pi/agents     "$cfg/agents"
-  link pi/extensions "$cfg/extensions"
-  link pi/mcp.json   "$cfg/mcp.json"
-  link pi/models.json "$cfg/models.json"
+  seed pi/AGENTS.md    "$cfg/AGENTS.md"
+  seed pi/agents       "$cfg/agents"
+  seed pi/extensions   "$cfg/extensions"
+  seed pi/mcp.json     "$cfg/mcp.json"
+  seed pi/models.json  "$cfg/models.json"
   seed pi/settings.json "$cfg/settings.json"
 }
 

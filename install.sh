@@ -33,7 +33,7 @@ seed() {
 has() { command -v "$1" &>/dev/null; }
 
 # components selectable with --only; each has a links_<name> and optionally an install_<name>
-COMPONENTS=(zsh git tmux iamb nvim lazygit k9s navi claude codex ghostty zed macos)
+COMPONENTS=(zsh git tmux iamb nvim lazygit k9s navi claude codex pi ghostty zed macos)
 
 ensure_brew() {
   has brew && return
@@ -278,6 +278,23 @@ install_codex() {
 links_codex() {
   link codex/AGENTS.md   "$HOME/.codex/AGENTS.md"
   seed codex/config.toml "$HOME/.codex/config.toml"
+}
+
+install_pi() {
+  has pi && return
+  if [[ "$OS" == "Darwin" ]]; then ensure_brew; brew install pi-coding-agent
+  else pkg curl curl; curl -fsSL https://pi.dev/install.sh | sh; fi
+}
+# pi rewrites settings.json itself (lastChangelogVersion, thinking levels), so seed it.
+# models.json reads the key from $LYCEUM_API_KEY — set it in ~/.secrets.zsh.
+links_pi() {
+  local cfg="$HOME/.pi/agent"
+  link pi/AGENTS.md  "$cfg/AGENTS.md"
+  link pi/agents     "$cfg/agents"
+  link pi/extensions "$cfg/extensions"
+  link pi/mcp.json   "$cfg/mcp.json"
+  link pi/models.json "$cfg/models.json"
+  seed pi/settings.json "$cfg/settings.json"
 }
 
 links_ghostty() { link ghostty/config "$HOME/.config/ghostty/config"; }

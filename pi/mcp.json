@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "atlassian": {
+      "url": "https://mcp.atlassian.com/v1/mcp"
+    },
+    "metabase": {
+      "url": "https://myo-formfix.metabaseapp.com/api/metabase-mcp"
+    },
+    "appsignal": {
+      "url": "https://appsignal.com/api/mcp"
+    },
+    "linear": {
+      "url": "https://mcp.linear.app/mcp"
+    }
+  }
+}

@@ -31,6 +31,15 @@ fi
 export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
 
 command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
+# Ctrl-G opens navi cheatsheets
+command -v navi &>/dev/null && eval "$(navi widget zsh)"
 
-# machine-specific overrides (not in git)
+# iamb ignores ~/.config on macOS; point it at the dotfiles-seeded config
+[[ "$OSTYPE" == darwin* ]] && alias iamb='iamb -C "$HOME/.config"'
+
+# Google Cloud SDK (PATH + completion), if installed in ~/google-cloud-sdk
+[[ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]] && source "$HOME/google-cloud-sdk/path.zsh.inc"
+[[ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]] && source "$HOME/google-cloud-sdk/completion.zsh.inc"
+
+# machine-specific settings and paths (not in git), last so they win
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

@@ -1,0 +1,21 @@
+% ssh
+
+# Start ssh-agent in current shell (plain `ssh-agent` only prints the vars)
+eval "$(ssh-agent -s)"
+
+# Add key to agent + macOS keychain
+ssh-add --apple-use-keychain ~/.ssh/<key>
+
+# List keys loaded in agent
+ssh-add -l
+
+# Test GitHub SSH auth
+ssh -T git@github.com
+
+# Copy public key to clipboard
+pbcopy < ~/.ssh/<key>.pub
+
+# Generate new ed25519 key
+ssh-keygen -t ed25519 -C "<comment>" -f ~/.ssh/<name>
+
+$ key: ls ~/.ssh | grep -v '\.pub$' | grep -vE 'config|known_hosts|authorized_keys|agent'

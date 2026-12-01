@@ -24,6 +24,8 @@ brew "exercism"
 brew "exiftool"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
+# Command-line fuzzy finder written in Go
+brew "fzf"
 # GitHub command-line tool
 brew "gh"
 # Command-line interface for Hetzner Cloud
@@ -42,6 +44,8 @@ brew "derailed/k9s/k9s"
 # Simple terminal UI for git commands
 brew "lazygit"
 brew "lazydocker"
+# Interactive cheatsheet tool for the command-line
+brew "navi"
 # Postgres C API library
 brew "libpq", link: true
 # Ambitious Vim-fork focused on extensibility and agility

@@ -17,7 +17,7 @@ return {
       --   "kanagawa-wave"  "kanagawa-dragon"  "kanagawa-lotus" (light)
       --   "rose-pine"  "rose-pine-moon"  "rose-pine-dawn" (light)
       --   "tokyonight"  (your current default)
-      colorscheme = "catppuccin-mocha",
+      colorscheme = "kanagawa-dragon",
     },
   },
 }

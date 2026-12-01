@@ -8,7 +8,7 @@ tmux list-windows -t chat -F '#{window_name}' | grep -qx hold || tmux new-window
 
 chat=$(tmux list-panes -a -F '#{pane_id} #{@chat}' | awk '$2 == 1 { print $1; exit }')
 if [ -z "$chat" ]; then
-  chat=$(tmux new-window -d -t chat -n iamb -P -F '#{pane_id}' iamb)
+  chat=$(tmux new-window -d -t chat -n iamb -P -F '#{pane_id}' iamb -C "$HOME/.config")
   tmux set -p -t "$chat" @chat 1
 fi
 

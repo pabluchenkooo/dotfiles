@@ -1,0 +1,42 @@
+% iamb, matrix, chat
+
+# Show/hide the chat pane in tmux: press Ctrl+Space then m (runs this script; iamb keeps running while hidden)
+~/.config/tmux/chat-toggle.sh "$(tmux display -p '#{pane_id}')"
+
+# Start iamb in the current shell (the zsh alias adds -C ~/.config, because on macOS iamb looks in ~/Library/Application Support instead)
+iamb -C "$HOME/.config"
+
+# Edit the iamb config (copied once from dotfiles/iamb, never linked, so your Matrix ID stays out of git)
+${EDITOR:-nvim} ~/.config/iamb/config.toml
+
+# Copy the iamb config from dotfiles again (only if ~/.config/iamb/config.toml doesn't exist yet)
+~/dotfiles/install.sh --links --only iamb
+
+# Debug: run iamb in a hidden tmux window and print its startup output
+p=$(tmux new-window -d -t chat -n dbg -P -F '#{pane_id}' "iamb -C $HOME/.config; echo EXIT=\$?; sleep 30"); sleep 4; tmux capture-pane -p -t "$p" | grep -v '^$'; tmux kill-pane -t "$p"
+
+# Kill the hidden chat session (the next Ctrl+Space m starts a fresh iamb)
+tmux kill-session -t chat
+
+% iamb, matrix, encryption
+
+# Why old chats don't decrypt: a new login is a new device, and the keys for old messages live only on your other devices. New messages decrypt fine.
+echo "Export keys in Element, import them in iamb, verify this device, delete the key file."
+
+# Step 1, in Element: Settings → Security & Privacy → Export room keys (pick a passphrase), then scp the file here if it's on another laptop
+scp <user>@<host>:<remote_path> ~/Downloads/
+
+# Step 2, type inside iamb: import the exported room keys (old messages decrypt after this)
+:keys import <keyfile> <passphrase>
+
+# Step 3, type inside iamb: verify this device from Element (accept there, compare emojis), so your devices and contacts trust it
+:verify request <matrix_id>
+
+# Step 4: delete the key file. iamb keeps the keys in its own store (~/.config/iamb/profiles), and the file plus the passphrase unlocks all your old messages
+rm <keyfile>
+
+# Export keys from iamb, e.g. as a backup for your password manager (type inside iamb)
+:keys export <keyfile> <passphrase>
+
+$ keyfile: ls ~/Downloads/*.txt 2>/dev/null
+$ matrix_id: echo "@pabluchenko:matrix.pabluchenko.de"

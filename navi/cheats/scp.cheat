@@ -1,0 +1,40 @@
+% scp, ssh, copy, network
+
+# Pull a file from another machine to here (remote paths start with user@host:)
+scp <user>@<host>:<remote_path> <local_dir>
+
+# Pull a whole folder from another machine to here
+scp -r <user>@<host>:<remote_path> <local_dir>
+
+# Push a file from here to another machine
+scp <local_path> <user>@<host>:<remote_dir>
+
+# Push a whole folder from here to another machine
+scp -r <local_path> <user>@<host>:<remote_dir>
+
+# Copy a path that has spaces in it (quote the remote side)
+scp <user>@<host>:"<remote_path>" <local_dir>
+
+# Use a different SSH port (scp uses -P uppercase, ssh uses -p lowercase)
+scp -P <port> <user>@<host>:<remote_path> <local_dir>
+
+# Test that you can reach the other machine before copying
+ssh <user>@<host>
+
+# On the OTHER Mac: turn on SSH (or System Settings → General → Sharing → Remote Login)
+sudo systemsetup -setremotelogin on
+
+# On the OTHER Linux laptop: install and start the SSH server
+sudo apt install -y openssh-server && sudo systemctl enable --now ssh
+
+# On the OTHER Mac: show its IP and username (run there; or use <name>.local as the host)
+echo "$(whoami)@$(ipconfig getifaddr en0)"
+
+# On the OTHER Linux laptop: show its IP and username (run there)
+echo "$(whoami)@$(hostname -I | awk '{print $1}')"
+
+# Find machines on your network that answer on the SSH port
+dns-sd -B _ssh._tcp
+
+$ local_dir: echo -e "$HOME/Downloads\n."
+$ remote_dir: echo "~/"

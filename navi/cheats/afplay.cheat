@@ -1,0 +1,61 @@
+% afplay, sound
+
+# Play a built-in system sound
+afplay /System/Library/Sounds/<system_sound>
+
+# Play any audio file (mp3, wav, m4a, aiff)
+afplay <file>
+
+# Play at a given volume (1 = normal)
+afplay -v <volume> <file>
+
+# Play only the first N seconds
+afplay -t <seconds> <file>
+
+# Play at a different speed (1 = normal)
+afplay -r <rate> <file>
+
+# Play a sound in the background
+afplay <file> &
+
+# Stop every sound that is playing
+killall afplay
+
+# Show the current system volume and mute state
+osascript -e 'get volume settings'
+
+# Set the system volume (0-100)
+osascript -e 'set volume output volume <level>'
+
+# Unmute the system
+osascript -e 'set volume without output muted'
+
+$ system_sound: ls /System/Library/Sounds
+$ file: find ~/Music ~/Downloads ~/Desktop -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.m4a' -o -iname '*.aiff' \) 2>/dev/null
+$ volume: printf '0.5\n1\n2\n'
+$ rate: printf '0.5\n1\n1.5\n2\n'
+$ level: printf '25\n50\n75\n100\n'
+
+
+% say, sound
+
+# Speak text out loud
+say "<text>"
+
+# Speak with a chosen voice
+say -v <voice> "<text>"
+
+# Speak at a given speed (words per minute)
+say -r <wpm> "<text>"
+
+# Read a text file out loud
+say -f <textfile>
+
+# Save the speech to an audio file
+say -o <output>.aiff "<text>"
+
+# List every installed voice
+say -v '?'
+
+$ voice: say -v '?' --- --column 1 --delimiter '\s{2,}'
+$ wpm: printf '120\n175\n250\n'

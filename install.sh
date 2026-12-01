@@ -33,7 +33,7 @@ seed() {
 has() { command -v "$1" &>/dev/null; }
 
 # components selectable with --only; each has a links_<name> and optionally an install_<name>
-COMPONENTS=(zsh git tmux iamb nvim lazygit k9s claude codex ghostty zed macos)
+COMPONENTS=(zsh git tmux iamb nvim lazygit k9s navi claude codex ghostty zed macos)
 
 ensure_brew() {
   has brew && return
@@ -140,6 +140,7 @@ install_linux_extras() {
   has hcloud || curl -fsSL "https://github.com/hetznercloud/cli/releases/latest/download/hcloud-linux-${deb_arch}.tar.gz" \
     | sudo tar xz -C /usr/local/bin hcloud
   install_k9s
+  install_navi
   install_codex
 }
 
@@ -239,6 +240,18 @@ install_k9s() {
     | sudo tar xz -C /usr/local/bin k9s
 }
 links_k9s() { link k9s/config.yaml "$HOME/.config/k9s/config.yaml"; }
+
+# navi needs fzf; Linux gets the release binary via navi's own script
+install_navi() {
+  if [[ "$OS" == "Darwin" ]]; then pkg fzf fzf; pkg navi navi; return; fi
+  pkg curl curl; pkg fzf fzf
+  has navi || BIN_DIR="$HOME/.local/bin" bash -c "$(curl -fsSL https://raw.githubusercontent.com/denisidoro/navi/master/scripts/install)"
+}
+# navi reads cheats from a per-OS data dir
+links_navi() {
+  if [[ "$OS" == "Darwin" ]]; then link navi/cheats "$HOME/Library/Application Support/navi/cheats"
+  else link navi/cheats "$HOME/.local/share/navi/cheats"; fi
+}
 
 install_claude() {
   has claude && return
